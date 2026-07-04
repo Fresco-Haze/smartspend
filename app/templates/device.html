@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem; color:#00e676;">Device Setup</h2>
+
+<div class="card" style="margin-bottom:1.5rem;">
+    <h3 style="margin-bottom:1rem;">Your API Token</h3>
+    <p style="color:#888; margin-bottom:1rem;">Paste this into the SmartSpend Android app so it can send M-Pesa SMS messages straight to your dashboard.</p>
+    <input type="text" value="{{ token }}" readonly onclick="this.select()" style="font-family:monospace; color:#00e676;">
+    <form method="POST" action="/device/regenerate" onsubmit="return confirm('This will invalidate the old token. The Android app will stop working until you update it. Continue?');">
+        <button type="submit" class="btn" style="background:#ff5252;">Regenerate Token</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:1rem;">Endpoint</h3>
+    <p style="color:#888;">POST your server's <code>/api/sms</code> URL with header <code>X-API-Key: &lt;your token&gt;</code> and JSON body <code>{"sms_text": "..."}</code>.</p>
+</div>
+{% endblock %}

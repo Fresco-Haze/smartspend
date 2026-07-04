@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem; color:#00e676;">Add SMS Transaction</h2>
+
+<div class="card">
+    <form method="POST">
+        <label>Paste M-Pesa SMS</label>
+        <textarea name="sms_text" rows="5" placeholder="e.g. Confirmed. Ksh250.00 sent to JOHN DOE 0712345678 on 4/5/26 at 10:23 AM">{{ raw or '' }}</textarea>
+        <button class="btn" type="submit">Parse SMS</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="card">
+    <p class="error">{{ error }}</p>
+    <p style="color:#888;">Make sure you paste the full M-Pesa SMS text.</p>
+</div>
+{% endif %}
+
+{% if result %}
+<div class="card">
+    <h3 style="margin-bottom:1rem; color:#00e676;">Parsed Result</h3>
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid #333;">
+            <td style="padding:0.6rem; color:#888;">Amount</td>
+            <td style="padding:0.6rem;">KSh {{ result.amount }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333;">
+            <td style="padding:0.6rem; color:#888;">Type</td>
+            <td style="padding:0.6rem;">{{ result.type }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333;">
+            <td style="padding:0.6rem; color:#888;">Party</td>
+            <td style="padding:0.6rem;">{{ result.party }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333;">
+            <td style="padding:0.6rem; color:#888;">Category</td>
+            <td style="padding:0.6rem; color:#00e676;">{{ result.category }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.6rem; color:#888;">Date</td>
+            <td style="padding:0.6rem;">{{ result.date }}</td>
+        </tr>
+    </table>
+
+    <form method="POST" action="/save" style="margin-top:1.5rem;">
+        <input type="hidden" name="amount" value="{{ result.amount }}">
+        <input type="hidden" name="type" value="{{ result.type }}">
+        <input type="hidden" name="party" value="{{ result.party }}">
+        <input type="hidden" name="category" value="{{ result.category }}">
+        <input type="hidden" name="date" value="{{ result.date }}">
+        <input type="hidden" name="raw_sms" value="{{ raw }}">
+        <button class="btn" type="submit">Save Transaction</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

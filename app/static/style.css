@@ -1,0 +1,284 @@
+* ============ Reset & base ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #0d0f0e;
+    --surface: #171a18;
+    --surface-2: #1f2320;
+    --border: #262b27;
+    --text: #eef1ee;
+    --text-dim: #9aa39d;
+    --green: #00e676;
+    --green-dim: #00c264;
+    --red: #ff5252;
+    --orange: #ffb74d;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+/* ============ Nav ============ */
+nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.brand {
+    font-family: 'Space Grotesk', sans-serif;
+    background: linear-gradient(90deg, var(--green), #7dffb3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+nav a.active {
+    color: var(--green);
+    background: rgba(0, 230, 118, 0.1);
+}
+
+nav a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ============ Layout ============ */
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+/* ============ Cards ============ */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s ease;
+}
+
+.card:hover {
+    border-color: #33392f;
+}
+
+/* ============ Stats grid (dashboard) ============ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: radial-gradient(circle at 30% 0%, rgba(0, 230, 118, 0.08), transparent 60%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0.6;
+}
+
+.stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    display: block;
+    margin-top: 0.35rem;
+}
+
+.stat-value.danger { color: var(--red); }
+.stat-value.warn { color: var(--orange); }
+.stat-value.good { color: var(--green); }
+
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+/* ============ Transaction type chips ============ */
+.type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+}
+
+.type-chip .icon { font-size: 1rem; }
+
+/* ============ Buttons ============ */
+.btn {
+    background: var(--green);
+    color: #04170c;
+    border: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+    background: var(--green-dim);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-danger {
+    background: var(--red);
+    color: #1a0505;
+}
+
+.btn-danger:hover {
+    background: #e04747;
+}
+
+/* ============ Forms ============ */
+input, textarea, select {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    margin: 0.4rem 0 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--green);
+    outline: none;
+}
+
+input[readonly] {
+    font-family: 'SF Mono', Consolas, monospace;
+    color: var(--green);
+}
+
+/* ============ Table (transactions) ============ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: var(--surface-2);
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+/* ============ Utility ============ */
+.error { color: var(--red); margin-bottom: 1rem; }
+.text-dim { color: var(--text-dim); }
+code {
+    background: var(--surface-2);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 640px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        margin: 1rem auto;
+    }
+    th, td {
+        padding: 0.55rem 0.4rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

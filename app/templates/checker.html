@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem; color:#00e676;">Before You Buy</h2>
+
+<div class="card" style="max-width:500px;">
+    <p style="color:#888; margin-bottom:1.5rem;">Enter the amount you're about to spend. We'll tell you if it's a good idea.</p>
+    <form method="POST">
+        <label>Amount (KSh)</label>
+        <input type="number" name="amount" placeholder="e.g. 450" required>
+        <button class="btn" type="submit" style="width:100%;">Check It</button>
+    </form>
+</div>
+
+{% if status %}
+<div class="card" style="max-width:500px; margin-top:1rem; text-align:center;">
+    {% if status == 'safe' %}
+        <h1 style="font-size:3rem;">✅</h1>
+        <h2 style="color:#00e676; margin:0.5rem 0;">Safe</h2>
+    {% elif status == 'risky' %}
+        <h1 style="font-size:3rem;">😬</h1>
+        <h2 style="color:#ff9800; margin:0.5rem 0;">Risky</h2>
+    {% elif status == 'terrible' %}
+        <h1 style="font-size:3rem;">💀</h1>
+        <h2 style="color:#ff5252; margin:0.5rem 0;">Terrible Idea</h2>
+    {% else %}
+        <h1 style="font-size:3rem;">🪦</h1>
+        <h2 style="color:#ff5252; margin:0.5rem 0;">You Don't Have This</h2>
+    {% endif %}
+    <p style="color:#ccc; margin-top:1rem; font-size:1.1rem;">{{ message }}</p>
+    <p style="color:#888; margin-top:0.5rem;">Amount: KSh {{ amount }}</p>
+</div>
+{% endif %}
+{% endblock %}

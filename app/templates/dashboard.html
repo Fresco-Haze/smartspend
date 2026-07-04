@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Spent Today</span>
+        <span class="stat-value danger">KSh {{ spent_today }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Spent This Week</span>
+        <span class="stat-value warn">KSh {{ spent_week }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Spent This Month</span>
+        <span class="stat-value warn">KSh {{ spent_month }}</span>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+    <h3>Fuliza Status</h3>
+    {% if fuliza_used == 0 %}
+        <p class="stat-value good" style="font-size:1.2rem;">😌 Safe — No Fuliza debt</p>
+    {% elif fuliza_used < fuliza_limit * 0.5 %}
+        <p class="stat-value warn" style="font-size:1.2rem;">😬 Risky — KSh {{ fuliza_used }} used</p>
+    {% else %}
+        <p class="stat-value danger" style="font-size:1.2rem;">💀 Living on borrowed oxygen — KSh {{ fuliza_used }} used</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3>Recent Transactions</h3>
+        <a href="/parse" class="btn">+ Add SMS</a>
+    </div>
+    {% if transactions %}
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Party</th>
+                <th>Category</th>
+                <th style="text-align:right;">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td class="text-dim">{{ t.date.strftime('%d %b %Y') }}</td>
+                <td>
+                    <span class="type-chip">
+                        {% if t.type == 'sent' %}<span class="icon">↗️</span>
+                        {% elif t.type == 'received' %}<span class="icon">↘️</span>
+                        {% elif t.type == 'fuliza' %}<span class="icon">⚠️</span>
+                        {% elif t.type == 'airtime' %}<span class="icon">📱</span>
+                        {% elif t.type == 'withdrawal' %}<span class="icon">🏦</span>
+                        {% else %}<span class="icon">💳</span>
+                        {% endif %}
+                        {{ t.type }}
+                    </span>
+                </td>
+                <td>{{ t.party }}</td>
+                <td style="color:var(--green);">{{ t.category }}</td>
+                <td style="text-align:right; color:var(--red);">KSh {{ t.amount }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="text-dim" style="text-align:center; padding:2rem;">No transactions yet. <a href="/parse" style="color:var(--green);">Add your first SMS</a></p>
+    {% endif %}
+</div>
+{% endblock %}
