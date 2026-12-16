@@ -28,6 +28,8 @@ A personal finance tracker for M-Pesa users in Kenya. Automatically parses M-Pes
 ## Setup
 
 ```bash
+git clone https://github.com/Fresco-Haze/smartspend.git
+cd smartspend
 python -m venv venv
 venv\Scripts\activate       # Windows
 pip install -r requirements.txt
@@ -35,6 +37,27 @@ python run.py
 ```
 
 Visit `http://127.0.0.1:5000`, register an account, and log in. To enable auto-read, go to `/device` to generate an API token, then configure the [SmartSpendReader](https://github.com/Fresco-Haze/SmartSpendReader) app with your server's local network address and that token.
+
+## Configuration
+
+Set these environment variables before `python run.py`:
+
+- `SECRET_KEY`: set your own long random value, for example `$env:SECRET_KEY = "your-random-value"`
+- `DATABASE_URL`: optional, defaults to a local SQLite database
+- `FLASK_DEBUG`: set to `1` only for local development, never on a shared network
+
+## Connect your phone
+
+1. Put the phone and PC on the same Wi-Fi.
+2. Run `ipconfig` and note the PC's IPv4 address.
+3. In SmartSpendReader, use that address with port 5000 and your token from `/device`.
+4. If it can't connect, allow Python through Windows Firewall on private networks.
+
+## Privacy and limits
+
+- Data is stored in a database on the machine running the server.
+- Traffic is plain HTTP, so use only a trusted network.
+- The parser targets sent, received, Fuliza, airtime and withdrawal messages. Buy Goods ("paid to") messages are not parsed yet.
 
 ## Project structure
 
