@@ -42,7 +42,7 @@ Visit `http://127.0.0.1:5000`, register an account, and log in. To enable auto-r
 
 Set these environment variables before `python run.py`:
 
-- `SECRET_KEY`: set your own long random value, for example `$env:SECRET_KEY = "your-random-value"`
+- `SECRET_KEY`: optional. If unset, a random key is generated in `instance/secret_key`
 - `DATABASE_URL`: optional, defaults to a local SQLite database
 - `FLASK_DEBUG`: set to `1` only for local development, never on a shared network
 

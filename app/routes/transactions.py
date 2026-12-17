@@ -61,6 +61,9 @@ def parse():
 def save():
     user_id = session['user_id']
     data = request.form
+    raw = (data.get('raw_sms') or '').strip()
+    if raw and Transaction.query.filter_by(user_id=user_id, raw_sms=raw).first():
+        return redirect(url_for('transactions.dashboard'))
 
     t = Transaction(
         user_id=user_id,
@@ -69,7 +72,7 @@ def save():
         party=data.get('party'),
         category=data.get('category'),
         date=datetime.strptime(data.get('date'), '%Y-%m-%d %H:%M:%S'),
-        raw_sms=data.get('raw_sms')
+        raw_sms=raw
     )
     db.session.add(t)
     db.session.commit()
@@ -152,11 +155,15 @@ def token_required(f):
 @token_required
 def api_sms_ingest():
     data = request.get_json(silent=True) or {}
-    raw = data.get('sms_text')
+    raw = (data.get('sms_text') or '').strip()
     if not raw:
         return jsonify({'error': 'sms_text is required'}), 400
 
     user = request.token_user
+
+    existing = Transaction.query.filter_by(user_id=user.id, raw_sms=raw).first()
+    if existing:
+        return jsonify({'status': 'duplicate', 'transaction_id': existing.id}), 200
 
     result = parse_sms(raw)
     if not result:
