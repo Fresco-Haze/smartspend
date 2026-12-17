@@ -36,7 +36,7 @@ pip install -r requirements.txt
 python run.py
 ```
 
-Visit `http://127.0.0.1:5000`, register an account, and log in. To enable auto-read, go to `/device` to generate an API token, then configure the [SmartSpendReader](https://github.com/Fresco-Haze/SmartSpendReader) app with your server's local network address and that token.
+Visit `http://127.0.0.1:5000`, register an account, and log in. To enable auto-read, go to `/device` to generate an API token, then set up [SmartSpendReader](https://github.com/Fresco-Haze/SmartSpendReader) as described below.
 
 ## Configuration
 
@@ -50,8 +50,9 @@ Set these environment variables before `python run.py`:
 
 1. Put the phone and PC on the same Wi-Fi.
 2. Run `ipconfig` and note the PC's IPv4 address.
-3. In SmartSpendReader, use that address with port 5000 and your token from `/device`.
-4. If it can't connect, allow Python through Windows Firewall on private networks.
+3. Copy your token from `/device`.
+4. Set the address and token in the app's code, then rebuild it. See the [SmartSpendReader setup](https://github.com/Fresco-Haze/SmartSpendReader#setup).
+5. If it can't connect, allow Python through Windows Firewall on private networks.
 
 ## Privacy and limits
 
