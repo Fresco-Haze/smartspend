@@ -19,6 +19,7 @@
 
 <div class="card" style="margin-bottom:1.5rem;">
     <h3>Fuliza Status</h3>
+    <p class="text-dim">Total borrowed from saved SMS. Repayments are not tracked yet.</p>
     {% if fuliza_used == 0 %}
         <p class="stat-value good" style="font-size:1.2rem;">😌 Safe — No Fuliza debt</p>
     {% elif fuliza_used < fuliza_limit * 0.5 %}

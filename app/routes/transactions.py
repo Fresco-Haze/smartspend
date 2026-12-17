@@ -17,6 +17,15 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated
 
+def record_fuliza(t):
+    if t.type != 'fuliza':
+        return
+    settings = UserSettings.query.filter_by(user_id=t.user_id).first()
+    if not settings:
+        settings = UserSettings(user_id=t.user_id)
+        db.session.add(settings)
+    settings.fuliza_used = (settings.fuliza_used or 0) + t.amount
+
 @transactions.route('/dashboard')
 @login_required
 def dashboard():
@@ -75,6 +84,7 @@ def save():
         raw_sms=raw
     )
     db.session.add(t)
+    record_fuliza(t)
     db.session.commit()
     return redirect(url_for('transactions.dashboard'))
 
@@ -180,6 +190,7 @@ def api_sms_ingest():
         raw_sms=raw
     )
     db.session.add(t)
+    record_fuliza(t)
     db.session.commit()
 
     return jsonify({
