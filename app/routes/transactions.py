@@ -99,14 +99,14 @@ def checker():
         week_ago = datetime.utcnow() - timedelta(days=7)
         recent = Transaction.query.filter_by(user_id=user_id).filter(
             Transaction.date >= week_ago,
-            Transaction.type == 'sent'
+            Transaction.type.in_(('sent', 'airtime', 'withdrawal'))
         ).all()
 
         weekly_spend = sum(t.amount for t in recent)
         daily_rate = weekly_spend / 7
         received = Transaction.query.filter_by(user_id=user_id, type='received').order_by(Transaction.date.desc()).all()
         total_in = sum(t.amount for t in received)
-        total_out = sum(t.amount for t in Transaction.query.filter_by(user_id=user_id, type='sent').all())
+        total_out = sum(t.amount for t in Transaction.query.filter(Transaction.user_id == user_id, Transaction.type.in_(('sent', 'airtime', 'withdrawal'))).all())
         balance = total_in - total_out
 
         days_left = 7
